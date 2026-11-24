@@ -23,6 +23,12 @@ public static class TipService
     // Bara Android har produkter uppsatta (Play Console)
     public static bool IsSupported => DeviceInfo.Platform == DevicePlatform.Android;
 
+#if DEBUG
+    // Exempel så att rutan går att se i Debug innan produkterna finns i Play Console
+    public static IReadOnlyList<TipOption> PreviewOptions =>
+        Tips.Select(t => new TipOption(t.Id, t.Title, "testläge")).ToList();
+#endif
+
     static readonly SemaphoreSlim _lock = new(1, 1);
 
     // Console.WriteLine hamnar i adb logcat även i Release-byggen

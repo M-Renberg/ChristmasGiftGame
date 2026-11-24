@@ -26,6 +26,10 @@ public partial class SupportPage : ContentPage
 		}
 
 		var options = await TipService.GetTipOptionsAsync();
+#if DEBUG
+		if (options.Count == 0)
+			options = TipService.PreviewOptions;
+#endif
 		if (options.Count == 0)
 			return; // Ingen anslutning eller produkterna finns inte: dölj sektionen
 
@@ -37,6 +41,7 @@ public partial class SupportPage : ContentPage
 			{
 				Text = $"{option.Title} – {option.Price}",
 				FontSize = 18,
+				LineBreakMode = LineBreakMode.WordWrap,
 				BackgroundColor = Colors.DarkSeaGreen,
 				MaximumWidthRequest = 400,
 			};

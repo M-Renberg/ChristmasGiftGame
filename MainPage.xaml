@@ -1,7 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:ChristmasGiftGame"
              x:Class="ChristmasGiftGame.MainPage"
+             x:DataType="local:GameViewModel"
              Title="Julklappsspelet"
              xmlns:skia="clr-namespace:SkiaSharp.Extended.UI.Controls;assembly=SkiaSharp.Extended.UI"
              BackgroundColor="Red">
@@ -206,7 +208,7 @@
                           Padding="5">
                         <CollectionView ItemsSource="{Binding Players}" Grid.Row="1">
                             <CollectionView.ItemTemplate>
-                                <DataTemplate>
+                                <DataTemplate x:DataType="local:Player">
                                     <StackLayout Padding="10" Orientation="Horizontal">
                                         <Label  Text="{Binding PlayerName}"
                                                 TextColor="Black"
@@ -224,41 +226,50 @@
                         </CollectionView>
                     </Grid>
                 </Border>
-                <!-- When playing the game -->
-                <HorizontalStackLayout HorizontalOptions="Center">
-                    <Border
+                <!-- Spelarlista: visas när man lägger till spelare och under spelet -->
+                <Border
                     x:Name="PlayerList"
                     IsVisible="False"
                     BackgroundColor="AntiqueWhite"
                     Stroke="DarkRed"
-                    StrokeShape="RoundRectangle 10"
-                    Padding="20"
-                    VerticalOptions="Center"
-                    HorizontalOptions="Center"
-                    Margin="25">
-                        <Grid RowDefinitions="auto, *">
-                            <Label Text="Spelare:"
-                                   Grid.Row="0"
-                                   FontSize="22" 
-                                   TextColor="Black"
-                                   FontAttributes="Bold"
-                                   HorizontalTextAlignment="Center"/>
-                            <CollectionView ItemsSource="{Binding Players}" Grid.Row="1">
-                                <!--display players-->
-                                <CollectionView.ItemTemplate>
-                                    <DataTemplate>
-                                        <StackLayout Padding="10">
-                                            <Label Text="{Binding PlayerName}"
-                                               TextColor="Black"
-                                                FontSize="18"
-                                                   HorizontalTextAlignment="Center"/>
-                                        </StackLayout>
-                                    </DataTemplate>
-                                </CollectionView.ItemTemplate>
-                            </CollectionView>
-                        </Grid>
-                    </Border>
-                </HorizontalStackLayout>
+                    StrokeThickness="2"
+                    StrokeShape="RoundRectangle 18"
+                    Padding="16,14"
+                    MaximumWidthRequest="400">
+                    <Border.Shadow>
+                        <Shadow Brush="Black" Opacity="0.3" Offset="5,5" Radius="20"/>
+                    </Border.Shadow>
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="{Binding Players.Count, StringFormat='🎅 Spelare ({0})'}"
+                               FontFamily="OpenSansSemibold"
+                               FontSize="20"
+                               TextColor="DarkRed"
+                               HorizontalTextAlignment="Center"/>
+                        <BoxView HeightRequest="1" Color="DarkRed" Opacity="0.25"/>
+                        <FlexLayout BindableLayout.ItemsSource="{Binding Players}"
+                                    Wrap="Wrap"
+                                    JustifyContent="Center"
+                                    AlignItems="Center">
+                            <BindableLayout.ItemTemplate>
+                                <DataTemplate x:DataType="local:Player">
+                                    <Border BackgroundColor="DarkRed"
+                                            StrokeThickness="0"
+                                            StrokeShape="RoundRectangle 16"
+                                            Padding="14,6"
+                                            Margin="4"
+                                            MaximumWidthRequest="240">
+                                        <Label Text="{Binding PlayerName}"
+                                               FontFamily="OpenSansSemibold"
+                                               FontSize="17"
+                                               TextColor="White"
+                                               LineBreakMode="TailTruncation"
+                                               MaxLines="1"/>
+                                    </Border>
+                                </DataTemplate>
+                            </BindableLayout.ItemTemplate>
+                        </FlexLayout>
+                    </VerticalStackLayout>
+                </Border>
                 <!--cards-->
                 <Border
                 x:Name="CardInPlay"

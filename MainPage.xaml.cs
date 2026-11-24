@@ -25,6 +25,7 @@
                 PlayerEntry.Text = "";
 
                 ViewModel.GenerateCards();
+                PlayerList.IsVisible = true;
             }
 
             await PressAsync(AddPlayer, 0.99);
@@ -98,6 +99,7 @@
             PlayerEntry.IsVisible = true;
             AddPlayer.IsVisible = true;
             StartGame.IsVisible = true;
+            PlayerList.IsVisible = ViewModel.Players.Count > 0;
         }
 
         async void DrawCard_Clicked(object sender, EventArgs e)
